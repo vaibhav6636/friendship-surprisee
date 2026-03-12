@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+padding:20px;
+}
+
+.screen{
+display:none;
+max-width:500px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin-top:25px;
+}
+
+img{
+width:90%;
+max-width:350px;
+border-radius:12px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="song" loop controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="s1" class="screen active">
+<h2>Hey... Shaane… 👀</h2>
+<p>I made something for you ✨</p>
+<button onclick="next(2)">Click here ❤️</button>
+</div>
+
+<div id="s2" class="screen">
+<p>On 1 January we started talking... 📅</p>
+<p>I never thought we would become such good friends 🤍</p>
+<button onclick="next(3)">Next ➜</button>
+</div>
+
+<div id="s3" class="screen">
+<p>It's been 70 days of our friendship 🕰️</p>
+<p>and every day our bond became stronger 💫</p>
+<button onclick="startSong()">Next ➜</button>
+</div>
+
+<div id="s4" class="screen">
+<p>You started as my classmate 🎓</p>
+<p>but now you are one of the most important people in my life 💛</p>
+
+<img src="photo.jpeg">
+
+<p>Thank you for being such a good friend Chiiiiii 🫶</p>
+<p>Our bond means a lot to me 🌙</p>
+
+<button onclick="next(5)">Next ➜</button>
+</div>
+
+<div id="s5" class="screen">
+<p>No matter what happens in life 🌍</p>
+<p>I hope our friendship always stays like this 🤝</p>
+
+<h3>Best friends forever ❤️</h3>
+
+<button onclick="next(6)">One more thing... ✨</button>
+</div>
+
+<div id="s6" class="screen">
+<h3>I'm really lucky that I met you 💫</h3>
+<p>Thank you for being in my life 🤍</p>
+</div>
+
+<script>
+
+function next(n){
+
+let screens=document.querySelectorAll(".screen")
+
+screens.forEach(s=>s.classList.remove("active"))
+
+document.getElementById("s"+n).classList.add("active")
+
+}
+
+function startSong(){
+
+next(4)
+
+document.getElementById("song").play()
+
+}
+
+</script>
+
+</body>
+</html>
